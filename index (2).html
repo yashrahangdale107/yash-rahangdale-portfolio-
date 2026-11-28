@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yash Rahangdale · Frontend Developer</title>
+<meta name="description" content="Portfolio of Yash Rahangdale, B.Tech Industrial IoT student and frontend developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{
+  --bg:#E3EDE8; --panel:#F4F9F6; --ink:#0F2A33; --muted:#46606A; --line:#B9CCC3;
+  --cobalt:#2748F0; --hot:#FF5A1F; --mint:#BFE6D2; --sky:#CFE0FF; --sun:#FFE08A;
+  --display:"Unbounded","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6}
+a{color:var(--cobalt);font-weight:600}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:4px}
+
+/* ---------- packet rail (the one memorable thing) ---------- */
+.rail{position:fixed;left:28px;top:90px;bottom:90px;width:150px;z-index:10}
+.rail .track{position:absolute;left:9px;top:0;bottom:0;width:4px;background:var(--line);border-radius:4px}
+.rail .fill{position:absolute;left:9px;top:0;width:4px;height:0;background:var(--cobalt);border-radius:4px}
+.rail a.hop{position:absolute;left:0;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;transform:translateY(-50%)}
+.rail a.hop i{width:22px;height:22px;border-radius:50%;background:var(--bg);border:4px solid var(--line);transition:.2s}
+.rail a.hop.on{color:var(--ink)}
+.rail a.hop.on i{border-color:var(--cobalt);background:var(--cobalt)}
+.packet{position:absolute;left:0;width:22px;height:22px;background:var(--hot);border-radius:6px;transform:translateY(-50%) rotate(45deg);box-shadow:0 0 0 6px rgba(255,90,31,.2)}
+.ttl{position:absolute;left:0;bottom:-58px;font-family:var(--display);font-size:12px;font-weight:700;line-height:1.5}
+.ttl b{color:var(--hot)}
+.topbar{display:none}
+
+main{margin-left:230px;max-width:880px;padding:0 28px 0 0}
+section{padding:96px 0 40px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.6vw,38px);line-height:1.2;letter-spacing:-.02em;margin-bottom:34px;max-width:18ch}
+.tag{display:inline-block;background:var(--sun);padding:3px 12px;border-radius:999px;font-weight:600;font-size:14px;margin-bottom:18px}
+
+/* hero */
+.hero{padding-top:70px;min-height:100vh}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,8.6vw,104px);line-height:.98;letter-spacing:-.045em}
+.hero h1 span{display:block}
+.sub{margin-top:28px;font-size:22px;max-width:30ch;font-weight:500}
+.ping{margin-top:34px;background:var(--ink);color:#DDF5E8;border-radius:16px;padding:20px 24px;max-width:540px;min-height:132px;font:500 16px/1.7 "Figtree",monospace}
+.ping p{opacity:0}
+.ping p.show{opacity:1}
+.ping .ok{color:#7CF0B0}
+.ping .go{color:var(--sun);font-weight:600}
+.cta{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:14px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn.fill{background:var(--hot);border-color:var(--ink)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:start}
+.about-grid p+p{margin-top:14px}
+.facts{background:var(--sky);border-radius:20px;padding:26px 28px}
+.facts dt{font-size:14px;font-weight:600;color:var(--muted)}
+.facts dd{font-family:var(--display);font-size:15px;font-weight:500;margin-bottom:16px;line-height:1.4}
+.facts dd:last-child{margin:0}
+
+/* skills as protocol layers */
+.layers{display:grid;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;padding:20px 24px;border-radius:16px;transition:transform .2s}
+.layer:hover{transform:translateX(8px)}
+.layer h3{font-family:var(--display);font-size:14px;font-weight:700;line-height:1.3}
+.layer p{font-weight:500}
+.l1{background:var(--hot);color:#fff}.l1 h3,.l1 p{color:#fff}
+.l2{background:var(--cobalt);color:#fff}
+.l3{background:var(--mint)}
+.l4{background:var(--sun)}
+
+/* projects */
+.proj{border-top:3px solid var(--ink);padding:30px 0 34px}
+.proj:last-child{border-bottom:3px solid var(--ink)}
+.proj h3{font-family:var(--display);font-size:clamp(24px,3.4vw,36px);letter-spacing:-.03em;line-height:1.1}
+.proj .st{margin:10px 0 14px;font-weight:600;color:var(--cobalt)}
+.proj ul{margin:0 0 20px 20px;max-width:56ch}
+.proj li{margin-bottom:6px}
+.proj .lk{display:flex;gap:14px;flex-wrap:wrap}
+.pill{display:inline-block;padding:9px 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+.pill.o{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.pill:hover{background:var(--hot);color:var(--ink);border-color:var(--ink)}
+
+/* education */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:var(--panel);border:2px solid var(--ink);border-radius:20px;padding:26px}
+.box h3{font-family:var(--display);font-size:17px;line-height:1.35;margin-bottom:6px}
+.box small{display:block;font-weight:600;color:var(--hot);margin-bottom:8px;font-size:15px}
+.box p{color:var(--muted)}
+.box+.box{background:var(--mint)}
+
+/* contact */
+.dest{background:var(--ink);color:#fff;border-radius:28px;padding:48px 40px;margin-top:10px}
+.dest h2{color:#fff}
+.dest a{color:var(--sun)}
+.mail{font-family:var(--display);font-weight:700;font-size:clamp(20px,3.4vw,34px);word-break:break-all;text-decoration:none}
+.row{margin-top:26px;display:flex;gap:26px;flex-wrap:wrap}
+footer{padding:40px 0 60px;color:var(--muted);font-size:15px}
+
+
+/* ---------- stats + project previews ---------- */
+.stats{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:660px}
+.stats div{display:flex;flex-direction:column-reverse;background:var(--panel);border:2px solid var(--ink);border-radius:16px;padding:14px 16px}
+.stats dd{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.1}
+.stats dt{font-size:13px;font-weight:600;color:var(--muted);line-height:1.3;margin-top:4px}
+.proj{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.mock{border:3px solid var(--ink);border-radius:14px;background:var(--panel);overflow:hidden;box-shadow:8px 8px 0 var(--ink);transition:transform .25s}
+.proj:hover .mock{transform:translate(-3px,-3px) rotate(-1deg)}
+.mock .bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--mint);border-bottom:3px solid var(--ink);font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden}
+.mock .bar i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.mock .bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis}
+.mock .scr{padding:18px;min-height:176px;position:relative}
+.s1{background:#0F2A33}
+.ln{display:block;height:12px;border-radius:6px;background:#DDF5E8;margin-bottom:10px;width:62%}
+.ln.g{background:#7CF0B0;width:40%}
+.bt{display:block;width:92px;height:28px;border-radius:8px;background:var(--hot);margin-top:18px}
+.sh{position:absolute;right:20px;top:20px;width:56px;height:68px;background:var(--cobalt);border:3px solid #DDF5E8;border-radius:10px 10px 32px 32px}
+.rw{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.rw span{height:12px;border-radius:6px;background:var(--line);display:block}
+.rw em{width:48px;height:20px;border-radius:999px;background:var(--hot);display:block}
+.tot{height:30px;border-radius:8px;background:var(--cobalt);margin-top:18px;width:100%}
+
+/* ---------- animations ---------- */
+.js .hero h1 .ch{display:inline-block;opacity:0;translate:var(--dx) var(--dy);scale:.5;rotate:var(--dr);animation:land .8s cubic-bezier(.2,.9,.25,1.15) forwards;animation-delay:var(--d)}
+@keyframes land{to{opacity:1;translate:0 0;scale:1;rotate:0deg}}
+
+.js .layer{opacity:0;translate:70px 0}
+.js .layers.in .layer{animation:wrap .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.16s)}
+.layer:nth-child(4){--i:0}.layer:nth-child(3){--i:1}.layer:nth-child(2){--i:2}.layer:nth-child(1){--i:3}
+@keyframes wrap{to{opacity:1;translate:0 0}}
+
+.rail a.hop.ring i{animation:ring .9s ease-out}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(39,72,240,.55)}100%{box-shadow:0 0 0 18px rgba(39,72,240,0)}}
+
+.proj{position:relative}
+.proj::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--hot);border:3px solid var(--ink);opacity:0}
+.js .proj.in::before{animation:travel 1.2s cubic-bezier(.6,.05,.3,1) forwards}
+@keyframes travel{0%{left:0;opacity:1}90%{opacity:1}100%{left:calc(100% - 15px);opacity:0}}
+
+.dest{position:relative}
+.stamp{position:absolute;right:26px;top:-20px;background:var(--hot);color:var(--ink);font-family:var(--display);font-weight:800;font-size:15px;padding:8px 16px;border:3px solid var(--ink);border-radius:10px;rotate:-8deg}
+.js .stamp{opacity:0;scale:2.6}
+.js .dest.in .stamp{animation:stamp .5s cubic-bezier(.2,.9,.3,1.3) .5s forwards}
+@keyframes stamp{to{opacity:1;scale:1}}
+
+@media(max-width:900px){
+  .rail{display:none}
+  .topbar{display:block;position:sticky;top:0;z-index:10;height:8px;background:var(--line)}
+  .topbar i{display:block;height:100%;width:0;background:var(--cobalt)}
+  main{margin:0;padding:0 20px}
+  .about-grid,.edu,.proj{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .layer{grid-template-columns:1fr;gap:6px}
+  .dest{padding:34px 24px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.btn,.layer{transition:none}
+  .js .hero h1 .ch,.js .layer,.js .stamp{opacity:1;translate:none;scale:1;rotate:none;animation:none!important}
+  .js .stamp{rotate:-8deg}
+  .proj::before{display:none}
+  .rail a.hop.ring i{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar" aria-hidden="true"><i id="bar"></i></div>
+
+<nav class="rail" aria-label="Page sections" id="rail">
+  <div class="track"></div><div class="fill" id="fill"></div>
+  <div class="packet" id="packet" aria-hidden="true"></div>
+  <div class="ttl" id="ttl" aria-hidden="true">TTL <b id="ttlN">5</b><br><span id="ttlS">in transit</span></div>
+</nav>
+
+<main>
+  <section class="hero" id="start" data-hop="Start">
+    <span class="tag">Open to fresher frontend roles</span>
+    <h1 aria-label="Yash Rahangdale"><span aria-hidden="true">Yash</span><span aria-hidden="true">Rahangdale</span></h1>
+    <p class="sub">I build clean, responsive web interfaces.</p>
+    <div class="ping" id="ping" aria-label="Status message">
+      <p>$ ping yash-rahangdale.dev</p>
+      <p>Reply: HTML, CSS, JavaScript, React.js <span class="ok">ok</span></p>
+      <p>Reply: Python, SQL, Git <span class="ok">ok</span></p>
+      <p class="go">Ready to join your frontend team.</p>
+    </div>
+    <div class="cta">
+      <a class="btn fill" href="#projects">See my projects</a>
+      <a class="btn" href="Yash_Rahangdale_Resume_software.pdf" download>Download resume</a>
+    </div>
+    <dl class="stats" id="stats">
+      <div><dt>CGPA up to 6th semester</dt><dd data-n="7.14" data-d="2">7.14</dd></div>
+      <div><dt>Live projects</dt><dd data-n="2">2</dd></div>
+      <div><dt>Workshops completed</dt><dd data-n="2">2</dd></div>
+      <div><dt>Graduating</dt><dd data-n="2027">2027</dd></div>
+    </dl>
+  </section>
+
+  <section id="about" data-hop="About">
+    <h2>Interfaces, with an IoT mindset.</h2>
+    <div class="about-grid">
+      <div>
+        <p>I am a final-year B.Tech student in Industrial IoT. I study how devices, data and people connect, and I bring that thinking to the web: simple screens that respond quickly.</p>
+        <p>I am strong in data structures, algorithms and the software development life cycle. I want to grow in a team that ships useful products.</p>
+      </div>
+      <dl class="facts">
+        <dt>Degree</dt><dd>B.Tech, Industrial IoT, expected 2027</dd>
+        <dt>College</dt><dd>Priyadarshini College of Engineering, Nagpur</dd>
+        <dt>Looking for</dt><dd>Software Engineer (Frontend), fresher</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="skills" data-hop="Skills">
+    <h2>My skills, stacked in layers.</h2>
+    <div class="layers" id="layers">
+      <div class="layer l1"><h3>Interface</h3><p>HTML, CSS, JavaScript, React.js, UI/UX</p></div>
+      <div class="layer l2"><h3>Logic and data</h3><p>Python, SQL, NumPy, Pandas, Matplotlib</p></div>
+      <div class="layer l3"><h3>Engineering practice</h3><p>Data structures and algorithms, SDLC, Agile, debugging, unit testing, Git</p></div>
+      <div class="layer l4"><h3>Foundation</h3><p>IoT systems, problem solving, communication, teamwork</p></div>
+    </div>
+  </section>
+
+  <section id="projects" data-hop="Projects">
+    <h2>Projects you can open and try.</h2>
+    <article class="proj"><div class="pt">
+      <h3>NetGuard Landing Page</h3>
+      <p class="st">HTML, CSS, JavaScript</p>
+      <ul><li>Responsive landing page for a network security product.</li><li>Clear sections with consistent layout and styling.</li></ul>
+      <div class="lk">
+        <a class="pill" href="https://yashrahangdale107.github.io/NetGuard-Landing-Page/" target="_blank" rel="noopener">Live demo</a>
+        <a class="pill o" href="https://github.com/yashrahangdale107/NetGuard-Landing-Page" target="_blank" rel="noopener">GitHub</a>
+      </div></div>
+      <div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>yashrahangdale107.github.io/NetGuard-Landing-Page</span></div>
+        <div class="scr s1"><b class="ln"></b><b class="ln g"></b><b class="ln" style="width:50%"></b><span class="bt"></span><span class="sh"></span></div></div></div>
+      <div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>yashrahangdale107.github.io/Expense-Tracker-HTML-CSS-JS-</span></div>
+        <div class="scr"><div class="rw"><span style="width:55%"></span><em></em></div><div class="rw"><span style="width:40%"></span><em></em></div><div class="rw"><span style="width:62%"></span><em></em></div><div class="tot"></div></div></div>
+    </article>
+    <article class="proj"><div class="pt">
+      <h3>Expense Tracker</h3>
+      <p class="st">HTML, CSS, JavaScript</p>
+      <ul><li>Add, view and manage expenses in the browser.</li><li>DOM manipulation and event handling update the screen instantly.</li></ul>
+      <div class="lk">
+        <a class="pill" href="https://yashrahangdale107.github.io/Expense-Tracker-HTML-CSS-JS-/" target="_blank" rel="noopener">Live demo</a>
+        <a class="pill o" href="https://github.com/yashrahangdale107/Expense-Tracker-HTML-CSS-JS" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </article>
+  </section>
+
+  <section id="education" data-hop="Education">
+    <h2>Education and workshops.</h2>
+    <div class="edu">
+      <div class="box">
+        <h3>B.Tech, Industrial IoT</h3><small>Expected 2027</small>
+        <p>Priyadarshini College of Engineering, Nagpur. CGPA 7.14 up to 6th semester.</p>
+      </div>
+      <div class="box">
+        <h3>Android App Development (Flutter, SQLite)</h3><small>17–18 July 2026</small>
+        <p>2-day hands-on workshop by Clustor Computing with the Dept. of Industrial IoT.</p>
+      </div>
+      <div class="box" style="background:var(--sky)">
+        <h3>JavaScript and ReactJS</h3><small>11–12 September 2025</small>
+        <p>2-day workshop by Webgurukul at Priyadarshini College of Engineering.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" data-hop="Contact">
+    <div class="dest"><span class="stamp" aria-hidden="true">Delivered</span>
+      <h2>Message delivered. Let's talk.</h2>
+      <a class="mail" href="mailto:yashrahangdale112@gmail.com">yashrahangdale112@gmail.com</a>
+      <div class="row">
+        <a href="tel:+918177869412">+91 8177869412</a>
+        <a href="https://www.linkedin.com/in/yash-rahangdale-03418b261" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/yashrahangdale107" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+  <footer>© <span id="yr"></span> Yash Haridayal Rahangdale · Nagpur, Maharashtra</footer>
+</main>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* hero name: each letter arrives like a packet from a random direction */
+(function(){
+  if (reduce) return;
+  let k = 0;
+  document.querySelectorAll('.hero h1 span').forEach(line => {
+    const t = line.textContent; line.textContent = '';
+    [...t].forEach(ch => {
+      const s = document.createElement('span');
+      s.className = 'ch'; s.textContent = ch;
+      s.style.setProperty('--dx', (Math.random()*320-160) + 'px');
+      s.style.setProperty('--dy', (Math.random()*240-120) + 'px');
+      s.style.setProperty('--dr', (Math.random()*80-40) + 'deg');
+      s.style.setProperty('--d', (k++*0.06) + 's');
+      line.appendChild(s);
+    });
+  });
+})();
+
+/* reveal once: skill layers stack up, project lines send a dot, stamp lands */
+(function(){
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.35});
+  document.querySelectorAll('#layers, .proj, .dest').forEach(el => io.observe(el));
+})();
+
+/* stat tiles count up once after the name lands */
+(function(){
+  if (reduce) return;
+  setTimeout(() => document.querySelectorAll('#stats dd').forEach(el => {
+    const to = +el.dataset.n, d = +(el.dataset.d || 0), t0 = performance.now();
+    (function f(t){
+      const k = Math.min(1, (t - t0)/1300);
+      el.textContent = (to*(1 - Math.pow(1-k,3))).toFixed(d);
+      if (k < 1) requestAnimationFrame(f);
+    })(t0);
+  }), 1800);
+})();
+
+/* one-time ping sequence in the hero */
+(function(){
+  const lines = [...document.querySelectorAll('#ping p')];
+  lines.forEach((p,i) => setTimeout(() => p.classList.add('show'), reduce ? 0 : 1500 + i*650));
+})();
+
+/* packet rail: hops are the page sections */
+(function(){
+  const secs = [...document.querySelectorAll('main section')];
+  const rail = document.getElementById('rail'), packet = document.getElementById('packet');
+  const fill = document.getElementById('fill'), bar = document.getElementById('bar');
+  const ttlN = document.getElementById('ttlN'), ttlS = document.getElementById('ttlS');
+  const n = secs.length, hops = [];
+  secs.forEach((s,i) => {
+    const a = document.createElement('a');
+    a.className = 'hop'; a.href = '#' + s.id;
+    a.innerHTML = '<i></i><span>' + s.dataset.hop + '</span>';
+    a.style.top = (i/(n-1)*100) + '%';
+    rail.appendChild(a); hops.push(a);
+  });
+  let last = 0;
+  function update(){
+    const y = scrollY + innerHeight*0.35;
+    let i = 0;
+    secs.forEach((s,k) => { if (y >= s.offsetTop) i = k; });
+    const next = secs[i+1];
+    const frac = next ? Math.min(1,(y - secs[i].offsetTop)/(next.offsetTop - secs[i].offsetTop)) : 0;
+    const pos = Math.min(1,(i+frac)/(n-1));
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    const p = atEnd ? 1 : pos;
+    packet.style.top = fill.style.height = (p*100) + '%';
+    bar.style.width = (p*100) + '%';
+    hops.forEach((h,k) => h.classList.toggle('on', k <= i || (atEnd && k <= n-1)));
+    const cur = atEnd ? n-1 : i;
+    if (cur > last){
+      const h = hops[cur]; h.classList.remove('ring'); void h.offsetWidth; h.classList.add('ring');
+      setTimeout(() => h.classList.remove('ring'), 950);
+    }
+    last = cur;
+    ttlN.textContent = atEnd ? '0' : String(n-1-i);
+    ttlS.textContent = atEnd ? 'delivered' : 'in transit';
+  }
+  addEventListener('scroll', update, {passive:true});
+  addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>
